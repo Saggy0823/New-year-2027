@@ -15,9 +15,9 @@ p{max-width:60ch;margin:0 auto 16px}
 .ghost{background:none;color:var(--lit)}:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #count{font:500 1.9rem 'Cormorant Garamond','Noto Serif Devanagari',serif;color:var(--lit);font-variant-numeric:tabular-nums}
 #gate{position:fixed;inset:0;z-index:5;background:var(--night);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;padding:24px;transition:opacity .9s,visibility .9s}
-#gate.off{opacity:0;visibility:hidden}
-#seal{width:168px;height:168px;border:0;border-radius:50%;padding:8px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;background:conic-gradient(var(--lit) calc(var(--p,0)*1%),#2a2620 0)}
-#seal span{display:grid;place-items:center;height:100%;border-radius:47% 53% 50% 50%/52% 48% 52% 48%;background:radial-gradient(circle at 35% 30%,#ffe7ad,#b8954f 55%,#6d5424);color:#3d2d0d;font:italic 500 3.4rem 'Cormorant Garamond','Noto Serif Devanagari',serif;box-shadow:0 0 50px #d8bd8266}
+#gate.off{opacity:0;visibility:hidden;pointer-events:none}
+#seal{width:168px;height:168px;border:0;border-radius:50%;padding:8px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:conic-gradient(var(--lit) calc(var(--p,0)*1%),#2a2620 0)}
+#seal span{display:grid;place-items:center;height:100%;border-radius:47% 53% 50% 50%/52% 48% 52% 48%;background:radial-gradient(circle at 35% 30%,#ffe7ad,#b8954f 55%,#6d5424);color:#3d2d0d;font:italic 500 3.4rem 'Cormorant Garamond','Noto Serif Devanagari',serif;box-shadow:0 0 50px #d8bd8266;pointer-events:none}
 .letter{background:var(--ivory);color:#27211a;border-radius:4px;max-width:620px;margin:auto;padding:48px 28px;text-align:left;box-shadow:0 30px 80px #000,inset 0 0 0 8px var(--ivory),inset 0 0 0 9px #b8954f;font:500 1.28rem/1.65 'Cormorant Garamond','Noto Serif Devanagari',Georgia,serif}
 .letter h2{color:#6d5424;text-align:center}.sign{font-style:italic;font-size:1.7rem;text-align:right}
 .pair{display:flex;flex-wrap:wrap;gap:40px;justify-content:center;align-items:center}
@@ -61,6 +61,42 @@ html:not([lang=en]) h1,html:not([lang=en]) h2{line-height:1.35}html:not([lang=en
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;filter:none}}
 .hero{justify-content:flex-start;padding-top:calc(90px + 30svh)}
 html .hero h1{font-size:clamp(2.2rem,min(10vw,7.5svh),5rem);max-width:18ch}
+
+/* ===== CONTACT FORM ===== */
+.contact{position:relative}
+.contact .cf-sub{max-width:56ch;margin:0 auto 40px;color:#cfc7b6}
+.cf{max-width:640px;margin:0 auto;position:relative}
+.cf form{margin:0;display:grid;gap:22px;text-align:left;padding:48px 36px 40px;border-radius:28px;background:linear-gradient(160deg,#1b1826 0%,#141318 55%,#0e0d12 100%);border:1px solid #d8bd8233;box-shadow:0 30px 80px #000a,inset 0 1px 0 #ffe7ad1a;position:relative;overflow:hidden;transition:opacity .5s ease,transform .5s ease}
+.cf form::before{content:"";position:absolute;inset:-1px;border-radius:28px;padding:1px;background:linear-gradient(135deg,#d8bd82aa,#ffe7ad22 30%,transparent 60%,#d8bd8244);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.cf form::after{content:"";position:absolute;top:-40%;right:-20%;width:60%;height:120%;background:radial-gradient(circle,#d8bd8218,transparent 70%);pointer-events:none}
+.cf label{display:grid;gap:8px;font:600 .78rem Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.cf input,.cf textarea{width:100%;min-height:52px;padding:14px 16px;border:1px solid #d8bd8244;border-radius:14px;background:#0b0a0fcc;color:var(--ivory);font:400 1rem Manrope,sans-serif;transition:border-color .25s,box-shadow .25s,background .25s;resize:vertical}
+.cf textarea{min-height:140px}
+.cf input::placeholder,.cf textarea::placeholder{color:#8a8578}
+.cf input:focus,.cf textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px #d8bd8226;background:#0b0a0f}
+.cf .btn{width:100%;min-height:54px;margin-top:8px;font-size:1.02rem;letter-spacing:.02em}
+.cf .btn:disabled{opacity:.6;cursor:wait}
+.cf .spinner{display:inline-block;width:16px;height:16px;border:2px solid #07070a55;border-top-color:#07070a;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cf-status{text-align:center;min-height:1.7em;font:600 .95rem Manrope,sans-serif;color:var(--lit);transition:color .3s}
+.cf-status.err{color:#f0b8b8}
+.cf-note{font-size:.82rem;color:#9b9484;text-align:center;margin:0}
+@media(max-width:520px){.cf form{padding:36px 22px 32px}}
+
+/* ===== FULL SUCCESS STATE ===== */
+.cf-success{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:48px 32px;text-align:center;opacity:0;visibility:hidden;transform:scale(.92);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1),visibility .6s;pointer-events:none;border-radius:28px;background:radial-gradient(circle at 50% 20%,#1e3a2a 0%,#141318 55%,#0e0d12 100%);border:1px solid #3f7a55;box-shadow:0 30px 80px #000a,inset 0 1px 0 #b8f0c81a;z-index:2}
+.cf-success.show{opacity:1;visibility:visible;transform:scale(1);pointer-events:auto}
+.cf-success .check{width:96px;height:96px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3f7a55,#1e3a2a);box-shadow:0 0 0 6px #1e3a2a,0 0 0 8px #b8f0c855,0 0 60px #b8f0c866;animation:popIn .6s cubic-bezier(.2,1.6,.4,1) both}
+.cf-success .check svg{width:54px;height:54px;overflow:visible}
+.cf-success .check path{fill:none;stroke:#b8f0c8;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:draw .6s .25s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes popIn{0%{transform:scale(0) rotate(-30deg);opacity:0}60%{transform:scale(1.12) rotate(4deg)}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.cf-success h3{font:600 1.9rem/1.2 'Cormorant Garamond','Noto Serif Devanagari',Georgia,serif;color:#b8f0c8;margin:0}
+.cf-success p{font:600 .95rem Manrope,sans-serif;color:#cfc7b6;max-width:38ch;margin:0}
+.cf-success .again{margin-top:6px;min-height:44px;padding:10px 24px;border:1px solid #3f7a55;border-radius:99px;background:none;color:#b8f0c8;font:600 .9rem Manrope,sans-serif;cursor:pointer;transition:background .25s}
+.cf-success .again:hover{background:#1e3a2a55}
+.cf-success .spark{position:absolute;width:8px;height:8px;border-radius:50%;background:#ffe7ad;pointer-events:none;animation:sparkOut .9s ease-out forwards}
+@keyframes sparkOut{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}
 </style></head><body>
 <nav class="langs" aria-label="Language"><button data-l="en">English</button><button data-l="hi">हिन्दी</button><button data-l="mr">मराठी</button></nav><canvas id="c" aria-hidden="true"></canvas>
 <div id="gate"><h2>A little surprise is waiting for you.</h2><button id="seal" aria-label="Press and hold to open"><span>S</span></button><p>Press and hold the seal</p><button class="btn ghost" id="skip">Skip</button></div>
@@ -77,6 +113,30 @@ html .hero h1{font-size:clamp(2.2rem,min(10vw,7.5svh),5rem);max-width:18ch}
 <details><summary>Android app development</summary><p>Business, utility, student and custom applications.</p></details>
 <details><summary>Software development</summary><p>Custom solutions that simplify work and solve practical problems.</p></details>
 <details><summary>AI-powered solutions</summary><p>Intelligent applications and automation ideas.</p></details></div><p>Student-friendly pricing. Personal attention. Solutions built around your needs.</p></section>
+
+<!-- ===== CONTACT SECTION ===== -->
+<section id="contact"><h2 data-k="0">Send me a message.</h2>
+<p class="cf-sub" data-k="1">Tell me about your idea, or just say hello.</p>
+<div class="cf">
+<form action="https://api.web3forms.com/submit" method="POST">
+  <input type="hidden" name="access_key" value="f1b96340-9b53-4830-93da-340b4ddf5532">
+  <input type="hidden" name="subject" value="New message from your New Year page">
+  <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+  <label><span data-k="2">Your name</span><input name="name" autocomplete="name" required></label>
+  <label><span data-k="3">Your email</span><input type="email" name="email" autocomplete="email" required></label>
+  <label><span data-k="4">Your message</span><textarea name="message" rows="5" required></textarea></label>
+  <button class="btn" type="submit" data-k="5">Send message</button>
+  <p class="cf-note">Your details stay private and are used only to reply to you.</p>
+  <div class="cf-status" role="status" aria-live="polite"></div>
+</form>
+<div class="cf-success" id="cfSuccess" role="status" aria-live="polite">
+  <div class="check"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M14 31 L26 43 L46 19"/></svg></div>
+  <h3 data-k="7">Message sent. Thank you!</h3>
+  <p data-k="1">Tell me about your idea, or just say hello.</p>
+  <button class="again" type="button" data-k="9">Send another</button>
+</div>
+</div></section>
+
 <section class="end" id="end" style="min-height:100svh"><div style="height:42svh"></div><h2>Happy New Year 2027 ❤️</h2><p>May life surprise you with beautiful things. Keep smiling. Keep growing. Keep dreaming.</p><p class="serif" style="font-size:1.6rem">With warm wishes, Sagar Pawar</p><button class="btn ghost" id="replay">Replay the surprise</button> <button class="btn" id="share">Copy link</button></section>
 <footer>Made by Sagar Pawar for you.</footer></main>
 <script>
@@ -101,26 +161,125 @@ sparks=sparks.filter(s=>(s.l-=.014)>0);sparks.forEach(s=>{s.x+=s.a;s.y+=s.b+=.02
 if((end&&Math.random()<.035)||(scrollY<H*.5&&Math.random()<.006&&$('#gate').classList.contains('off')))burst(Math.random()*W,Math.random()*(end?H*.35:H*.2));
 requestAnimationFrame(frame)}
 size();let lw=W;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;size()}});requestAnimationFrame(frame);
-addEventListener('pointerdown',e=>{if($('#gate').classList.contains('off')&&!e.target.closest('a,button,video,summary,article,img'))burst(e.clientX,e.clientY)});
-const gate=$('#gate'),seal=$('#seal');let p=0,hold=false,run=0;
-function open(){if(gate.classList.contains('off'))return;gate.classList.add('off');navigator.vibrate&&navigator.vibrate(40);P.forEach(d=>{d.x=Math.random()*W;d.y=Math.random()*H});burst(W/2,H/2);try{sessionStorage.seen=1}catch(e){}}
-function tick(){p=Math.max(0,Math.min(100,p+(hold?1.4:-2.5)));seal.style.setProperty('--p',p);if(p>=100){hold=false;open();p=0;run=0;return}run=p||hold?requestAnimationFrame(tick):0}
-const set=v=>{hold=v;if(!run)run=requestAnimationFrame(tick)};
-seal.onpointerdown=()=>set(true);['pointerup','pointerleave','pointercancel'].forEach(n=>seal.addEventListener(n,()=>set(false)));
-seal.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();set(true)}};seal.onkeyup=()=>set(false);seal.oncontextmenu=e=>e.preventDefault();
-$('#skip').onclick=open;
-$('#replay').onclick=()=>{scrollTo(0,0);gate.classList.remove('off');seal.style.setProperty('--p',0)};
-try{if(sessionStorage.seen)gate.classList.add('off')}catch(e){}
+addEventListener('pointerdown',e=>{if($('#gate').classList.contains('off')&&!e.target.closest('a,button,video,summary,article,img,input,textarea,form,label'))burst(e.clientX,e.clientY)});
+
+/* ===== SEAL GATE (always shown; hold seal to open) ===== */
+const gate=$('#gate'),seal=$('#seal');let p=0,hold=false,run=0,activeId=null;
+function openGate(){
+  if(gate.classList.contains('off'))return;
+  gate.classList.add('off');
+  navigator.vibrate&&navigator.vibrate(40);
+  P.forEach(d=>{d.x=Math.random()*W;d.y=Math.random()*H});
+  burst(W/2,H/2);
+  p=0;hold=false;activeId=null;run=0;
+  seal.style.setProperty('--p',0);
+}
+function tick(){
+  p=Math.max(0,Math.min(100,p+(hold?1.6:-3)));
+  seal.style.setProperty('--p',p);
+  if(p>=100){openGate();return}
+  run=(p>0||hold)?requestAnimationFrame(tick):0;
+}
+function startHold(id){if(activeId!==null||gate.classList.contains('off'))return;activeId=id;hold=true;if(!run)run=requestAnimationFrame(tick)}
+function endHold(id){if(id!==undefined&&id!==activeId)return;hold=false;activeId=null}
+seal.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();try{seal.setPointerCapture(e.pointerId)}catch(_){}startHold(e.pointerId)});
+seal.addEventListener('pointerup',e=>{endHold(e.pointerId)});
+seal.addEventListener('pointercancel',e=>{endHold(e.pointerId)});
+if(!window.PointerEvent){
+  seal.addEventListener('mousedown',e=>{e.preventDefault();startHold('mouse')});
+  document.addEventListener('mouseup',()=>endHold('mouse'));
+  seal.addEventListener('touchstart',e=>{e.preventDefault();startHold('touch')},{passive:false});
+  document.addEventListener('touchend',()=>endHold('touch'));
+  document.addEventListener('touchcancel',()=>endHold('touch'));
+}
+seal.addEventListener('contextmenu',e=>e.preventDefault());
+seal.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();startHold('key')}});
+seal.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();endHold('key')}});
+$('#skip').onclick=openGate;
+$('#replay').onclick=()=>{
+  scrollTo(0,0);
+  gate.classList.remove('off');
+  p=0;hold=false;activeId=null;run=0;
+  seal.style.setProperty('--p',0);
+};
+/* NOTE: intentionally NOT auto-skipping the gate on load, so the seal always shows
+   and only opens when the visitor holds it (or taps Skip). */
+
 const ny=new Date(2027,0,1);function clock(){const s=Math.floor((ny-Date.now())/1000);$('#count').innerHTML=s<=0?'<span class="serif" style="font-size:2rem">'+U[lang][4]+'</span>':[s/86400,s/3600%24,s/60%60,s%60].map((v,i)=>`<b>${Math.floor(v)}<small>${U[lang][i]}</small></b>`).join('')}setInterval(clock,1000);
 document.fonts.ready.then(size);
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){$('.env').classList.add('open');o.disconnect()}},{threshold:.8}).observe($('.env'));
 const v=$('video'),pl=$('.play');pl.onclick=()=>{v.controls=true;v.play()};v.onplay=()=>pl.hidden=true;v.onended=()=>pl.hidden=false;v.onerror=()=>pl.textContent='!';
 $('#share').onclick=async e=>{try{await navigator.clipboard.writeText(location.href);e.target.textContent=U[lang][5]}catch(_){e.target.textContent='Copy from the address bar'}};
 const L={hi:`एक छोटा-सा सरप्राइज़ आपका इंतज़ार कर रहा है।|खोलने के लिए मुहर को दबाकर रखें|आगे बढ़ें|एक छोटा-सा सरप्राइज़, सिर्फ़ आपके लिए।|साल शुरू होने से पहले, मेरी तरफ़ से आपको एक छोटी-सी शुभकामना।|अपना सरप्राइज़ देखें|नववर्ष 2027 की शुभकामनाएँ|यह साल आपको आपके दिल की हर चाहत के और करीब लाए।|प्रिय आप,|यह साल ख़त्म होने को है, तो मैंने सोचा कि एक पल निकालकर आपको कुछ खास शुभकामनाएँ दूँ।|आपका 2027 खुशियों, अच्छी सेहत, सुंदर यादों, नए अवसरों और मुस्कुराने की अनगिनत वजहों से भरा हो।|आपके सामने आने वाली चुनौतियाँ आपको और मज़बूत बनाएँ, आपकी मेहनत सफलता लाए, और छोटे-से-छोटे पल भी सुंदर यादें बन जाएँ।|उम्मीद है यह साल वह सब लेकर आए, जिसकी आप मन ही मन कामना करते रहे हैं।|मेरे दिन का एक छोटा पर अहम हिस्सा बनने के लिए धन्यवाद।|आपका आने वाला साल बहुत सुंदर हो!|हार्दिक शुभकामनाओं के साथ, सागर ❤️|एक छोटी-सी शुभकामना, खास आपके लिए।|चाहें तो एक सपने का साथ दें।|इस छोटी-सी शुभकामना के पीछे एक विद्यार्थी है, जो सीख रहा है, बना रहा है और बड़े सपनों की ओर बढ़ रहा है।|मैं अभी विद्यार्थी हूँ, तकनीक की दुनिया में आगे बढ़ रहा हूँ और अपनी पढ़ाई व सपनों के लिए मेहनत भी कर रहा हूँ। अगर मेरे इस सरप्राइज़ ने आपके चेहरे पर मुस्कान लाई और आप मेरा साथ देना चाहें, तो अपनी इच्छा से कोई भी राशि टिप दे सकते हैं। ₹5, ₹12, ₹21, ₹51, ₹101 या जो भी आप चाहें, हर सहयोग की दिल से कद्र है। और याद रखिए, कोई बाध्यता नहीं है। आपकी मुस्कान और शुभकामनाएँ ही काफ़ी हैं।|इसी फ़ोन पर हैं? स्क्रीनशॉट लें, फिर अपने UPI ऐप के स्कैनर में गैलरी से उसे चुनें। भुगतान से पहले नाम जाँच लें।|और हाँ, थोड़ा मेरे बारे में…|सागर पवार|विद्यार्थी, सॉफ़्टवेयर डेवलपर और रचनात्मक समस्या-समाधानकर्ता।|इस सरप्राइज़ के अलावा, मुझे तकनीक, सॉफ़्टवेयर डेवलपमेंट और असली समस्याएँ सुलझाने वाली चीज़ें बनाने का जुनून है। वेबसाइट और मोबाइल ऐप से लेकर कस्टम सॉफ़्टवेयर और AI प्रोजेक्ट तक, मुझे विचारों को काम की डिजिटल चीज़ों में बदलना पसंद है। मैं लगातार सीखता, प्रयोग करता और बनाता रहता हूँ।|कोई आइडिया है? आइए, उसे बनाएँ।|अच्छे विचार हकीकत बनने के हकदार हैं।|वेब डेवलपमेंट|आधुनिक, हर स्क्रीन पर चलने वाली बिज़नेस साइट, पोर्टफ़ोलियो, लैंडिंग पेज और ई-कॉमर्स।|एंड्रॉइड ऐप डेवलपमेंट|बिज़नेस, उपयोगी, विद्यार्थी और कस्टम ऐप।|सॉफ़्टवेयर डेवलपमेंट|काम आसान करने और व्यावहारिक समस्याएँ सुलझाने वाले कस्टम समाधान।|AI आधारित समाधान|स्मार्ट ऐप्लिकेशन और ऑटोमेशन के आइडिया।|विद्यार्थियों के बजट के अनुकूल दाम। निजी ध्यान। आपकी ज़रूरत के हिसाब से समाधान।|नववर्ष 2027 मुबारक ❤️|ज़िंदगी आपको सुंदर तोहफ़ों से चौंकाए। मुस्कुराते रहिए, आगे बढ़ते रहिए, सपने देखते रहिए।|हार्दिक शुभकामनाओं के साथ, सागर पवार|सरप्राइज़ दोबारा देखें|लिंक कॉपी करें|सागर पवार ने आपके लिए बनाया।`.split('|'),mr:`एक छोटंसं सरप्राइज तुमची वाट पाहत आहे.|उघडण्यासाठी मोहर दाबून धरा|पुढे जा|एक छोटंसं सरप्राइज, खास तुमच्यासाठी.|वर्ष सुरू होण्याआधी, माझ्याकडून तुम्हाला एक छोटीशी शुभेच्छा.|तुमचं सरप्राइज पाहा|नववर्ष 2027 च्या हार्दिक शुभेच्छा|हे वर्ष तुम्हाला तुमच्या मनातल्या प्रत्येक इच्छेच्या जवळ नेवो.|प्रिय तुम्ही,|हे वर्ष संपत आलं आहे, म्हणून थोडा वेळ काढून तुम्हाला काहीतरी खास शुभेच्छा द्याव्याशा वाटल्या.|तुमचं 2027 आनंद, उत्तम आरोग्य, सुंदर आठवणी, नव्या संधी आणि हसण्याच्या असंख्य कारणांनी भरलेलं असो.|येणारी आव्हानं तुम्हाला अधिक खंबीर करोत, तुमच्या कष्टाला यश मिळो आणि अगदी छोटे क्षणही सुंदर आठवणी बनोत.|तुम्ही मनोमन जे जे इच्छिलं आहे, ते सगळं हे वर्ष घेऊन येवो.|माझ्या दिवसाचा एक छोटा पण महत्त्वाचा भाग झाल्याबद्दल धन्यवाद.|तुमचं येणारं वर्ष सुंदर जावो!|मनापासून शुभेच्छांसह, सागर ❤️|एक छोटीशी शुभेच्छा, खास तुमच्यासाठी.|इच्छा असल्यास एका स्वप्नाला साथ द्या.|या छोट्याशा शुभेच्छेमागे एक विद्यार्थी आहे, जो शिकतो आहे, घडवतो आहे आणि मोठ्या स्वप्नांकडे वाटचाल करतो आहे.|मी सध्या विद्यार्थी आहे. तंत्रज्ञानात पुढे जाण्याचा प्रवास करतो आहे आणि शिक्षण व स्वप्नांसाठी मेहनतही घेतो आहे. माझ्या या सरप्राइजने तुमच्या चेहऱ्यावर हसू आलं असेल आणि मला साथ द्यावीशी वाटली, तर तुम्ही स्वेच्छेने कोणतीही रक्कम टिप म्हणून देऊ शकता. ₹5, ₹12, ₹21, ₹51, ₹101 किंवा तुम्हाला हवी ती रक्कम, प्रत्येक मदतीची मनापासून कदर आहे. आणि लक्षात ठेवा, कोणतंही बंधन नाही. तुमचं हसू आणि शुभेच्छाच पुरेशा आहेत.|याच फोनवर आहात? स्क्रीनशॉट घ्या आणि तुमच्या UPI ॲपच्या स्कॅनरमध्ये गॅलरीतून तो निवडा. पैसे देण्याआधी नाव तपासा.|आणि हो, थोडं माझ्याबद्दल…|सागर पवार|विद्यार्थी, सॉफ्टवेअर डेव्हलपर आणि कल्पक समस्या सोडवणारा.|या सरप्राइजपलीकडे, मला तंत्रज्ञान, सॉफ्टवेअर डेव्हलपमेंट आणि खऱ्या समस्या सोडवणाऱ्या गोष्टी घडवण्याची आवड आहे. वेबसाइट आणि मोबाइल ॲपपासून कस्टम सॉफ्टवेअर आणि AI प्रकल्पांपर्यंत, कल्पनांना उपयोगी डिजिटल रूप द्यायला मला आवडतं. मी सतत शिकतो, प्रयोग करतो आणि नवं घडवतो.|तुमच्याकडे कल्पना आहे? चला, ती साकारूया.|चांगल्या कल्पना प्रत्यक्षात यायलाच हव्यात.|वेब डेव्हलपमेंट|आधुनिक, सर्व स्क्रीनवर चालणाऱ्या बिझनेस साइट, पोर्टफोलिओ, लँडिंग पेज आणि ई-कॉमर्स.|अँड्रॉइड ॲप डेव्हलपमेंट|व्यवसाय, उपयुक्त, विद्यार्थी आणि कस्टम ॲप.|सॉफ्टवेअर डेव्हलपमेंट|काम सोपं करणारे आणि व्यावहारिक समस्या सोडवणारे कस्टम उपाय.|AI आधारित उपाय|स्मार्ट ॲप्लिकेशन आणि ऑटोमेशनच्या कल्पना.|विद्यार्थ्यांना परवडणारे दर. वैयक्तिक लक्ष. तुमच्या गरजेनुसार उपाय.|नववर्ष 2027 च्या शुभेच्छा ❤️|आयुष्य तुम्हाला सुंदर गोष्टींनी चकित करो. हसत राहा, पुढे जात राहा, स्वप्नं पाहत राहा.|मनापासून शुभेच्छांसह, सागर पवार|सरप्राइज पुन्हा पाहा|लिंक कॉपी करा|सागर पवारने तुमच्यासाठी बनवलं.`.split('|')},U={en:['days','hours','mins','secs','Happy New Year!','Link copied'],hi:['दिन','घंटे','मिनट','सेकंड','नववर्ष की शुभकामनाएँ!','लिंक कॉपी हुआ'],mr:['दिवस','तास','मिनिटे','सेकंद','नववर्षाच्या शुभेच्छा!','लिंक कॉपी झाली']};
-const els=[...document.querySelectorAll('#gate h2,#gate p,#skip,.hero h1,.hero p,.hero .btn,.letter>h2,.letter>p,section>h2,section>p,summary,details p,#replay,#share,footer')];L.en=els.map(e=>e.textContent);let lang='en';
+const els=[...document.querySelectorAll('#gate h2,#gate p,#skip,.hero h1,.hero p,.hero .btn,.letter>h2,.letter>p,section>h2,section>p,summary,details p,#replay,#share,footer')];
+L.en=els.map(e=>e.textContent);let lang='en';
 function setLang(l){lang=L[l]?l:'en';document.documentElement.lang=lang;els.forEach((e,i)=>e.textContent=L[lang][i]);document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));clock();size();try{localStorage.lang=lang}catch(e){}}
 document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);if(e.target.tagName==='H2'&&$('#gate').classList.contains('off'))burst(Math.random()*W,e.boundingClientRect.top)}),{threshold:.15});
 document.querySelectorAll('section:not(.hero)>*:not(.phone),.letter>p,details').forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=(i%4)*.1+'s';io.observe(e)});
 let saved;try{saved=localStorage.lang}catch(e){}setLang(saved||'en');
+
+/* ===== CONTACT FORM ===== */
+(()=>{
+  const box=document.querySelector('#contact');if(!box)return;
+  const form=box.querySelector('form'),status=box.querySelector('.cf-status'),btn=form.querySelector('button');
+  const success=box.querySelector('#cfSuccess'),again=success.querySelector('.again');
+  const T={
+    en:['Send me a message.','Tell me about your idea, or just say hello.','Your name','Your email','Your message','Send message','Sending…','Message sent. Thank you!','Message not sent. Check your connection and try again.','Send another'],
+    hi:['मुझे संदेश भेजें।','अपना आइडिया बताइए, या बस नमस्ते कहिए।','आपका नाम','आपका ईमेल','आपका संदेश','संदेश भेजें','भेजा जा रहा है…','संदेश भेज दिया गया। धन्यवाद!','संदेश नहीं भेजा जा सका। इंटरनेट जाँचें और फिर कोशिश करें।','फिर से भेजें'],
+    mr:['मला संदेश पाठवा.','तुमची कल्पना सांगा, किंवा फक्त नमस्कार म्हणा.','तुमचं नाव','तुमचा ईमेल','तुमचा संदेश','संदेश पाठवा','पाठवत आहे…','संदेश पाठवला. धन्यवाद!','संदेश पाठवता आला नाही. इंटरनेट तपासा आणि पुन्हा प्रयत्न करा.','पुन्हा पाठवा']
+  };
+  let state=0;
+  const words=()=>T[document.documentElement.lang]||T.en;
+  function paint(){
+    box.querySelectorAll('[data-k]').forEach(e=>{
+      const i=+e.dataset.k;
+      if(i===5){ if(state===6){e.innerHTML='<span class="spinner"></span>'+words()[6];} else {e.textContent=words()[5];} }
+      else { e.textContent=words()[i]; }
+    });
+    status.textContent=(state===8?words()[8]:'');
+    status.className='cf-status'+(state===8?' err':'');
+  }
+  new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  paint();
+  box.addEventListener('pointerdown',e=>e.stopPropagation());
+  function burstAt(x,y){
+    if(calm)return;
+    for(let i=0;i<18;i++){
+      const s=document.createElement('span');s.className='spark';
+      const a=Math.random()*6.283,d=40+Math.random()*90;
+      s.style.left=x+'px';s.style.top=y+'px';
+      s.style.setProperty('--dx',Math.cos(a)*d+'px');
+      s.style.setProperty('--dy',Math.sin(a)*d+'px');
+      s.style.animationDelay=(Math.random()*.15)+'s';
+      success.appendChild(s);setTimeout(()=>s.remove(),1100);
+    }
+  }
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const data=new FormData(form);
+    btn.disabled=true;state=6;paint();
+    try{
+      const res=await fetch(form.action,{method:'POST',headers:{Accept:'application/json'},body:data});
+      const out=await res.json();
+      if(!out.success)throw new Error(out.message);
+      form.reset();
+      form.style.opacity='0';form.style.transform='scale(.96)';form.style.pointerEvents='none';
+      status.textContent='';status.className='cf-status';
+      success.classList.add('show');
+      const r=success.getBoundingClientRect();
+      burstAt(r.left+r.width/2,r.top+r.height*0.22);
+      state=0;paint();
+    }catch(err){
+      state=8;paint();
+    }
+    btn.disabled=false;
+    if(state!==8)paint();
+  });
+  again.addEventListener('click',()=>{
+    success.classList.remove('show');
+    form.style.opacity='';form.style.transform='';form.style.pointerEvents='';
+    state=0;paint();
+  });
+})();
 </script></body></html>
